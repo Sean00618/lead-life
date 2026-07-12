@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Smart Loan & Credit Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+  :root {
+    --money-green: #0f5132;
+    --money-green-light: #198754;
+    --gold: #f6c453;
+    --gold-light: #ffdd8a;
+    --text-main: #f8f9fa;
+    --text-soft: #d1d5db;
+    --bg-dark: #0a0f14;
+    --bg-section: #111827;
+    --btn-hover: #22c55e;
+  }
+
+  body {
+    background: radial-gradient(circle at top, #1b2d24 0%, #0a0f14 60%, #05080c 100%);
+    color: var(--text-main);
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    padding: 0;
+    padding-top: 70px;
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: auto;
+    padding: 24px 16px 64px;
+  }
+
+  /* FLOATING TOP CTA BAR */
+  .floating-cta {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, rgba(15,81,50,0.85), rgba(246,196,83,0.85));
+    padding: 12px 0;
+    text-align: center;
+    z-index: 9999;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+  }
+
+  .floating-cta-btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: #0a0f14;
+    color: var(--text-main);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.95rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .floating-cta-btn:hover {
+    background: #0f5132;
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(246,196,83,0.75), 0 0 28px rgba(25,135,84,0.55);
+  }
+
+  .floating-cta-btn::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(246,196,83,0.45), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    transform: scale(0.6);
+  }
+
+  .floating-cta-btn:hover::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .tagline {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
+
+  .hero {
+    margin-top: 24px;
+    background: linear-gradient(135deg, rgba(15,81,50,0.18), rgba(246,196,83,0.18));
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+    line-height: 1.2;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    margin-top: 12px;
+    color: var(--text-soft);
+    font-size: 1rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--money-green-light), var(--gold));
+    color: #0a0f14;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 18px rgba(246,196,83,0.75), 0 0 28px rgba(25,135,84,0.55);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(246,196,83,0.45), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    transform: scale(0.6);
+  }
+
+  .btn-primary:hover::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .section {
+    background: var(--bg-section);
+    padding: 24px;
+    border-radius: 16px;
+    margin-top: 28px;
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.45);
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: var(--gold);
+  }
+
+  .question {
+    color: var(--gold);
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+
+  .question span {
+    color: var(--text-main);
+  }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+  }
+
+  .disclosure {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    opacity: 0.85;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING CTA BAR -->
+<div class="floating-cta">
+  <a href="https://www.leadstackmedia.com/?ref_code=eba4035e" class="floating-cta-btn">
+    Check Loan Options Now
+  </a>
+</div>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div>
+    <div class="brand">Smart Loan & Credit Hub</div>
+    <div class="tagline">Your Path to Better Credit · Better Loans · Better Opportunities</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1 class="hero-title">
+      Build Your <span>Credit</span> · Unlock Better <span>Loans</span> · Grow Your <span>Future</span>
+    </h1>
+
+    <p class="hero-sub">
+      This page helps you understand loans, credit scores, business funding, and the steps you can take today
+      to qualify for better financial opportunities.
+    </p>
+
+    <!-- 🔥 AFFILIATE LINK #1 (TOP AREA) -->
+    <div style="margin-top:18px;">
+      <a href="https://www.leadstackmedia.com/?ref_code=eba4035e" class="btn btn-primary">
+        Visit Lead Stack Media for Loan Programs
+      </a>
+    </div>
+
+    <h3 style="margin-top:24px; color:var(--gold); font-size:1.1rem;">
+      Ask yourself these questions…
+    </h3>
+
+    <div class="question">
+      • <span>Do you know your current credit score?</span>
+    </div>
+    <div class="question">
+      • <span>Do you know what lenders look for?</span>
+    </div>
+    <div class="question">
+      • <span>Do you know how much funding you qualify for?</span>
+    </div>
+  </div>
+
+  <!-- SECTION: Credit Basics -->
+  <div class="section">
+    <div class="section-title">Credit Score Basics</div>
+
+    <p>Your credit score determines what loans you qualify for, your interest rates, and how lenders view your financial reliability.</p>
+
+    <p><strong style="color:var(--gold);">Payment History:</strong> Pay on time.</p>
+    <p><strong style="color:var(--gold);">Credit Utilization:</strong> Keep balances under 30%.</p>
+    <p><strong style="color:var(--gold);">Credit Age:</strong> Older accounts help.</p>
+    <p><strong style="color:var(--gold);">Credit Mix:</strong> A blend of accounts is good.</p>
+    <p><strong style="color:var(--gold);">Inquiries:</strong> Too many hurts your score.</p>
+
+    <div style="margin-top:20px;">
+      <a href="https://www.leadstackmedia.com/?ref_code=eba4035e" class="btn btn-primary">Boost Your Credit Score</a>
+    </div>
+  </div>
+
+  <!-- SECTION: Personal Loans -->
+  <div class="section">
+    <div class="section-title">Personal Loans: What You Need</div>
+
+    <p>Personal loans can help with emergencies, debt consolidation, or major purchases. Here’s what lenders check:</p>
+
+    <p><strong style="color:var(--gold);">Credit Score:</strong> Higher scores = better rates.</p>
+    <p><strong style="color:var(--gold);">Income:</strong> Proof you can repay.</p>
+    <p><strong style="color:var(--gold);">Debt-to-Income Ratio:</strong> Lower is better.</p>
+    <p><strong style="color:var(--gold);">Employment History:</strong> Stability matters.</p>
+
+    <div style="margin-top:20px;">
+      <a href="https://www.leadstackmedia.com/?ref_code=eba4035e" class="btn btn-primary">See Personal Loan Options</a>
+    </div>
+  </div>
+
+  <!-- SECTION: Business Loans -->
+  <div class="section">
+    <div class="section-title">Business Loans: What You Need</div>
+
+    <p>Business funding helps you grow, scale, or launch your business. Here’s what lenders look for:</p>
+
+    <p><strong style="color:var(--gold);">Business Revenue:</strong> Consistent income.</p>
+    <p><strong style="color:var(--gold);">Time in Business:</strong> 6–24 months minimum.</p>
+    <p><strong style="color:var(--gold);">Credit Score:</strong> Both personal & business.</p>
+    <p><strong style="color:var(--gold);">Business Plan:</strong> Shows direction & stability.</p>
+
+    <div style="margin-top:20px;">
+      <a href="https://www.leadstackmedia.com/?ref_code=eba4035e" class="btn btn-primary">Explore Business Funding</a>
+    </div>
+  </div>
+
+  <!-- SECTION: Ads -->
+  <div class="section">
+    <div class="section-title">Recommended Tools & Resources</div>
+
+    <p><strong style="color:var(--gold);">Credit Monitoring Apps:</strong> Track your score daily.</p>
+    <p><strong style="color:var(--gold);">Budgeting Tools:</strong> Control spending & boost savings.</p>
+    <p><strong style="color:var(--gold);">Loan Comparison Sites:</strong> Find the best rates fast.</p>
+    <p><strong style="color:var(--gold);">Business Formation Services:</strong> Start your LLC or corporation.</p>
+
+    <div style="margin-top:20px;">
+      <a href="https://www.leadstackmedia.com/?ref_code=eba4035e" class="btn btn-primary">View All Recommended Tools</a>
+    </div>
+  </div>
+
+  <!-- 🔥 AFFILIATE LINK #2 (BOTTOM AREA) -->
+  <div class="section" style="text-align:center;">
+    <div class="section-title">Ready to Improve Your Financial Future?</div>
+
+    <p>Start with your credit. Then choose the right loan. Then build your business.</p>
+
+    <a href="https://www.leadstackmedia.com/?ref_code=eba4035e"
+       class="btn btn-primary" style="margin-top:18px;">
+      Visit Lead Stack Media for Loan Programs
+    </a>
+  </div>
+
+  <!-- FOOTER + DISCLOSURE -->
+  <footer>
+    <div>© 2026 Smart Loan & Credit Hub · All Rights Reserved</div>
+
+    <div class="disclosure">
+      This page contains affiliate recommendations. If you choose to make a purchase, I may receive a commission
+      at no additional cost to you. AI CREATED.
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
